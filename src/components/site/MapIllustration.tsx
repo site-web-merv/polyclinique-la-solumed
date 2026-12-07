@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
+import { useT } from "@/lib/i18n";
 
 /**
  * Plan d'accès dessiné (non une carte interactive) réutilisé par la page
  * Contact et par le bandeau final de la page Nos services.
  */
 export function MapIllustration() {
+  const t = useT();
   return (
     <div className="relative mt-4 h-72 overflow-hidden rounded-lg bg-surface">
       <svg viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
@@ -14,11 +16,11 @@ export function MapIllustration() {
         <path d="M0 80 Q400 120 1000 60" className="stroke-background" strokeWidth="10" fill="none" />
         <path d="M110 205 C 300 120, 550 260, 830 110" className="stroke-navy" strokeWidth="4" strokeDasharray="8 8" fill="none" />
       </svg>
-      <Pin x="11%" y="62%" title="Carrefour TKC" sub="Point de départ" />
+      <Pin x="11%" y="62%" title="Carrefour TKC" sub={t("Point de départ", "Starting point")} />
       <Label x="29%" y="34%">Complexe Ceemos</Label>
       <Label x="57%" y="33%">Me'a Pa Plantain</Label>
       <Label x="44%" y="62%">Pascalia Hôtel</Label>
-      <Pin x="83%" y="30%" title="Polyclinique Solumed" sub="Votre destination" />
+      <Pin x="83%" y="30%" title="Polyclinique Solumed" sub={t("Votre destination", "Your destination")} />
     </div>
   );
 }
