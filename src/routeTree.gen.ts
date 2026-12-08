@@ -14,8 +14,11 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as NosEquipementsRouteImport } from './routes/nos-equipements'
+import { Route as NosPrestationsRouteImport } from './routes/nos-prestations'
 import { Route as NosServicesRouteImport } from './routes/nos-services'
+import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TemoignagesRouteImport } from './routes/temoignages'
 import { Route as SpecialitesIndexRouteImport } from './routes/specialites.index'
 import { Route as SpecialitesSlugRouteImport } from './routes/specialites.$slug'
 
@@ -44,14 +47,29 @@ const NosEquipementsRoute = NosEquipementsRouteImport.update({
   path: '/nos-equipements',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NosPrestationsRoute = NosPrestationsRouteImport.update({
+  id: '/nos-prestations',
+  path: '/nos-prestations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NosServicesRoute = NosServicesRouteImport.update({
   id: '/nos-services',
   path: '/nos-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PromotionsRoute = PromotionsRouteImport.update({
+  id: '/promotions',
+  path: '/promotions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemoignagesRoute = TemoignagesRouteImport.update({
+  id: '/temoignages',
+  path: '/temoignages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpecialitesIndexRoute = SpecialitesIndexRouteImport.update({
@@ -71,8 +89,11 @@ export interface FileRoutesByFullPath {
   '/actualites': typeof ActualitesRoute
   '/contact': typeof ContactRoute
   '/nos-equipements': typeof NosEquipementsRoute
+  '/nos-prestations': typeof NosPrestationsRoute
   '/nos-services': typeof NosServicesRoute
+  '/promotions': typeof PromotionsRoute
   '/services': typeof ServicesRoute
+  '/temoignages': typeof TemoignagesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
   '/specialites/': typeof SpecialitesIndexRoute
 }
@@ -82,8 +103,11 @@ export interface FileRoutesByTo {
   '/actualites': typeof ActualitesRoute
   '/contact': typeof ContactRoute
   '/nos-equipements': typeof NosEquipementsRoute
+  '/nos-prestations': typeof NosPrestationsRoute
   '/nos-services': typeof NosServicesRoute
+  '/promotions': typeof PromotionsRoute
   '/services': typeof ServicesRoute
+  '/temoignages': typeof TemoignagesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
   '/specialites': typeof SpecialitesIndexRoute
 }
@@ -94,8 +118,11 @@ export interface FileRoutesById {
   '/actualites': typeof ActualitesRoute
   '/contact': typeof ContactRoute
   '/nos-equipements': typeof NosEquipementsRoute
+  '/nos-prestations': typeof NosPrestationsRoute
   '/nos-services': typeof NosServicesRoute
+  '/promotions': typeof PromotionsRoute
   '/services': typeof ServicesRoute
+  '/temoignages': typeof TemoignagesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
   '/specialites/': typeof SpecialitesIndexRoute
 }
@@ -107,8 +134,11 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/contact'
     | '/nos-equipements'
+    | '/nos-prestations'
     | '/nos-services'
+    | '/promotions'
     | '/services'
+    | '/temoignages'
     | '/specialites/$slug'
     | '/specialites/'
   fileRoutesByTo: FileRoutesByTo
@@ -118,8 +148,11 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/contact'
     | '/nos-equipements'
+    | '/nos-prestations'
     | '/nos-services'
+    | '/promotions'
     | '/services'
+    | '/temoignages'
     | '/specialites/$slug'
     | '/specialites'
   id:
@@ -129,8 +162,11 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/contact'
     | '/nos-equipements'
+    | '/nos-prestations'
     | '/nos-services'
+    | '/promotions'
     | '/services'
+    | '/temoignages'
     | '/specialites/$slug'
     | '/specialites/'
   fileRoutesById: FileRoutesById
@@ -141,8 +177,11 @@ export interface RootRouteChildren {
   ActualitesRoute: typeof ActualitesRoute
   ContactRoute: typeof ContactRoute
   NosEquipementsRoute: typeof NosEquipementsRoute
+  NosPrestationsRoute: typeof NosPrestationsRoute
   NosServicesRoute: typeof NosServicesRoute
+  PromotionsRoute: typeof PromotionsRoute
   ServicesRoute: typeof ServicesRoute
+  TemoignagesRoute: typeof TemoignagesRoute
   SpecialitesSlugRoute: typeof SpecialitesSlugRoute
   SpecialitesIndexRoute: typeof SpecialitesIndexRoute
 }
@@ -184,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NosEquipementsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nos-prestations': {
+      id: '/nos-prestations'
+      path: '/nos-prestations'
+      fullPath: '/nos-prestations'
+      preLoaderRoute: typeof NosPrestationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nos-services': {
       id: '/nos-services'
       path: '/nos-services'
@@ -191,11 +237,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NosServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/promotions': {
+      id: '/promotions'
+      path: '/promotions'
+      fullPath: '/promotions'
+      preLoaderRoute: typeof PromotionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/temoignages': {
+      id: '/temoignages'
+      path: '/temoignages'
+      fullPath: '/temoignages'
+      preLoaderRoute: typeof TemoignagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/specialites/': {
@@ -221,8 +281,11 @@ const rootRouteChildren: RootRouteChildren = {
   ActualitesRoute: ActualitesRoute,
   ContactRoute: ContactRoute,
   NosEquipementsRoute: NosEquipementsRoute,
+  NosPrestationsRoute: NosPrestationsRoute,
   NosServicesRoute: NosServicesRoute,
+  PromotionsRoute: PromotionsRoute,
   ServicesRoute: ServicesRoute,
+  TemoignagesRoute: TemoignagesRoute,
   SpecialitesSlugRoute: SpecialitesSlugRoute,
   SpecialitesIndexRoute: SpecialitesIndexRoute,
 }
