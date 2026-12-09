@@ -13,7 +13,7 @@ export const Route = createFileRoute("/specialites/$slug")({
     const sp = loaderData ? getSpecialty(loaderData.slug) : undefined;
     const title = sp ? `${pick(sp.name, "fr")} — Polyclinique Solumed Yaoundé` : "Spécialité — Polyclinique Solumed";
     const desc = sp ? `${pick(sp.tagline, "fr")}. ${pick(sp.intro, "fr")}` : "Spécialité médicale à la Polyclinique Solumed.";
-    return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }] };
+    return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] };
   },
   notFoundComponent: NotFoundSpecialty,
   errorComponent: ({ error }) => <div className="p-20 text-center">{error instanceof Error ? error.message : "Erreur"}</div>,
@@ -32,7 +32,8 @@ function NotFoundSpecialty() {
 function Page() {
   const t = useT();
   const { slug } = Route.useLoaderData();
-  const sp = getSpecialty(slug)!;
+  const sp = getSpecialty(slug);
+  if (!sp) return <NotFoundSpecialty />;
   const others = specialtyCatalog.filter((s) => s.slug !== slug).slice(0, 3);
   return (
     <SiteLayout>

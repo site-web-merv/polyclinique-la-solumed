@@ -12,6 +12,8 @@ export const Route = createFileRoute("/specialites/")({
       { name: "description", content: "Les 13 spécialités de la Polyclinique Solumed à Yaoundé : pédiatrie, néonatologie, gynécologie, cardiologie, ophtalmologie et plus." },
       { property: "og:title", content: "Nos 13 spécialités — Polyclinique Solumed" },
       { property: "og:description", content: "Toutes les spécialités médicales de la Polyclinique Solumed à Yaoundé." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,

@@ -1,5 +1,6 @@
 /** English versions of the home page texts, keyed by the French text. */
 export const EN: Record<string, string> = {
+  "Découvrir nos spécialités": "Explore our specialties",
   "100m du goudron, Biyem-Assi, Yaoundé": "100 m from the main road, Biyem-Assi, Yaoundé",
   "Accompagner chaque étape de la vie.": "Supporting every stage of life.",
   "Accueil": "Home",

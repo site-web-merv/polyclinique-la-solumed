@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PromoTicker } from "@/components/site/PromoTicker";
+import { HomeReassurance, HomeCareServices } from "@/components/site/HomeCareSections";
+import { Button } from "@/components/ui/button";
+import { specialtyCatalog } from "@/lib/specialty-catalog";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import {
   Phone, CalendarDays, ArrowRight, PlusCircle, Stethoscope, Baby, Syringe,
@@ -23,7 +26,7 @@ import spOrtho from "@/assets/sp-orthopedie.jpg";
 import spLab from "@/assets/sp-medecine-interne.jpg";
 import { CountUp } from "@/components/site/SiteMotion";
 import { Navbar } from "@/components/navbar";
-import { useLang } from "@/lib/i18n";
+import { useLang, useT, type L } from "@/lib/i18n";
 import { EN } from "@/lib/home-en";
 
 function useTr() {
@@ -53,14 +56,9 @@ const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boole
 
 
 const Logo = ({ light }: { light?: boolean }) => <BrandLogo light={!!light} link={false} />;
-const specialties = [
-  { icon: Stethoscope, t: "Médecine générale", d: "Suivi médical pour tous les âges.", slug: "medecine-generale", img: spGen },
-  { icon: Heart, t: "Cardiologie", d: "Un cœur en bonne santé, une vie meilleure.", slug: "cardiologie", img: spCardio },
-  { icon: Users, t: "Gynécologie - Obstétrique", d: "Accompagner chaque étape de la vie." , slug: "gynecologie", img: spGyn },
-  { icon: Baby, t: "Pédiatrie", d: "Des soins tout en douceur." , slug: "pediatrie", img: spPed },
-  { icon: Bone, t: "Orthopédie", d: "Retrouver votre mobilité." ,slug: "traumatologie-orthopedie", img: spOrtho },
-  { icon: Stethoscope, t: "Médecine interne", d: "Une approche globale de votre santé.", slug: "medecine-interne", img: spLab },
-];
+const specialties = specialtyCatalog.map((s) => ({
+  icon: Stethoscope, t: s.name, d: s.intro, slug: s.slug, img: s.img,
+}));
 
 
 const reviews = [
@@ -85,6 +83,7 @@ function Index() {
           <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 13 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="#rdv" className="inline-flex items-center gap-3 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90"><CalendarDays className="h-4 w-4" />{tr("Prendre rendez-vous")}<ArrowRight className="site-arrow h-4 w-4" /></a>
+            <Button asChild variant="outline" className="h-auto whitespace-normal rounded-full border-navy-foreground/30 bg-transparent px-7 py-4 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><a href="#specialites"><Stethoscope />{tr("Découvrir nos spécialités")}<ArrowRight className="site-arrow" /></a></Button>
             <a href="tel:+237652467154" className="inline-flex items-center gap-3 rounded-full border border-navy-foreground/30 px-7 py-4 text-sm font-semibold backdrop-blur transition hover:bg-navy-foreground/10"><Phone className="h-4 w-4" />{tr("Urgences 24h/24")}</a>
           </div>
         </div>
@@ -93,11 +92,13 @@ function Index() {
       {/* STATS — overlapping card */}
       <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
         <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl bg-card shadow-luxe md:grid-cols-4 md:divide-x">
-          {[{ n: <CountUp value={14} />, l: "Spécialités médicales" }, { n: "24/7", l: "Urgences & garde" }, { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" }, { n: "0–5 ans", l: "Vaccins gratuits" }].map((x, k) => (
+          {[{ n: <CountUp value={specialtyCatalog.length} />, l: "Spécialités médicales" }, { n: "24/7", l: "Urgences & garde" }, { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" }, { n: "0–5 ans", l: "Vaccins gratuits" }].map((x, k) => (
             <div key={k} className="p-6 text-center md:p-8"><div className="font-display text-4xl text-navy md:text-5xl">{typeof x.n === "string" ? tr(x.n) : x.n}</div><div className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{tr(x.l)}</div></div>
           ))}
         </div>
       </div>
+
+      <div className="mt-10"><HomeReassurance /></div>
 
       <div className="mt-16"><PromoTicker /></div>
 
@@ -123,12 +124,14 @@ function Index() {
           <p className="text-muted-foreground md:text-right">{tr("Des médecins expérimentés réunis sous un même toit, pour un parcours de soins fluide, de la consultation au suivi.")}</p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {specialties.map((s) => <SpecialtyCard key={s.t} {...s} />)}
+          {specialties.map((s) => <SpecialtyCard key={s.slug} {...s} />)}
         </div>
         <div className="mt-12 text-center">
           <Link to="/specialites" className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-7 py-3.5 text-sm font-semibold text-navy transition hover:bg-navy hover:text-navy-foreground">{tr("Toutes nos spécialités")} <ArrowRight className="site-arrow h-4 w-4" /></Link>
         </div>
       </section>
+
+      <HomeCareServices />
 
       {/* WHY — editorial */}
       <section className="bg-navy text-navy-foreground">
@@ -274,16 +277,16 @@ function Index() {
 }
 
 
-function SpecialtyCard({ icon: I, t, d, slug, img }: { icon: typeof Clock; t: string; d: string; slug: string; img: string }) {
-  const tr = useTr();
+function SpecialtyCard({ icon: I, t, d, slug, img }: { icon: typeof Clock; t: L; d: L; slug: string; img: string }) {
+  const tr = useT();
   return (
-    <Link to="/specialites/$slug" params={{ slug }} aria-label={tr("Voir la page") + " " + tr(t)} className="group relative block overflow-hidden rounded-3xl border bg-card transition hover:shadow-luxe">
+    <Link to="/specialites/$slug" params={{ slug }} aria-label={tr("Voir la page", "View page:") + " " + tr(t)} className="group relative block overflow-hidden rounded-3xl border bg-card transition hover:shadow-luxe">
       <div className="h-52 overflow-hidden"><img src={img} alt={tr(t)} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div>
       <div className="relative p-7">
         <div className="absolute -top-7 left-7 grid h-14 w-14 place-items-center rounded-2xl bg-brand-green text-brand-foreground shadow-luxe"><I className="h-6 w-6" /></div>
         <h3 className="mt-4 font-display text-2xl text-navy">{tr(t)}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{tr(d)}</p>
-        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-green">{tr("En savoir plus")} <ArrowRight className="site-arrow h-4 w-4" /></span>
+        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-green">{tr("En savoir plus", "Learn more")} <ArrowRight className="site-arrow h-4 w-4" /></span>
       </div>
     </Link>
   );
@@ -293,6 +296,7 @@ const slots = ["Matin", "Après-midi", "Soir"];
 
 function AppointmentForm() {
   const tr = useTr();
+  const t = useT();
   const [slot, setSlot] = useState("Matin");
   const [sent, setSent] = useState(false);
   const inp = "w-full rounded-xl border border-input bg-background py-3 pl-11 pr-4 text-sm text-navy outline-hidden transition placeholder:text-muted-foreground focus:border-brand-green focus:ring-3 focus:ring-brand-green/20";
@@ -315,7 +319,7 @@ function AppointmentForm() {
         <Field label="Nom complet"><div className="relative"><User className={ico} /><input required placeholder={tr("Votre nom complet")} className={inp} /></div></Field>
         <Field label="Numéro de téléphone"><div className="relative"><Phone className={ico} /><input required type="tel" placeholder={tr("+237 6XX XX XX XX")} className={inp} /></div></Field>
         <Field label="Spécialité">
-          <div className="relative"><Stethoscope className={ico} /><select required className={inp + " appearance-none"} defaultValue=""><option value="" disabled>{tr("Choisissez une spécialité")}</option>{specialties.map((s) => <option key={s.t} value={s.t}>{tr(s.t)}</option>)}</select></div>
+          <div className="relative"><Stethoscope className={ico} /><select required className={inp + " appearance-none"} defaultValue=""><option value="" disabled>{tr("Choisissez une spécialité")}</option>{specialties.map((s) => <option key={s.slug} value={s.slug}>{t(s.t)}</option>)}</select></div>
         </Field>
         <Field label="Date souhaitée"><div className="relative"><CalendarDays className={ico} /><input required type="date" className={inp} /></div></Field>
         <div className="sm:col-span-2">
