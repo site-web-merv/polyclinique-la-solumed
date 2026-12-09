@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PromoTicker } from "@/components/site/PromoTicker";
+import { PromotionFlyers } from "@/components/site/PromotionFlyers";
 import { HomeReassurance, HomeCareServices } from "@/components/site/HomeCareSections";
 import { Button } from "@/components/ui/button";
 import { specialtyCatalog } from "@/lib/specialty-catalog";
@@ -132,6 +133,8 @@ function Index() {
       </section>
 
       <HomeCareServices />
+
+      <PromotionFlyers />
 
       {/* WHY — editorial */}
       <section className="bg-navy text-navy-foreground">

@@ -32,5 +32,6 @@ use the editor.
 - Keep equipment entries and their category IDs in `src/lib/equipments.ts` so catalog, filters and navigation stay in sync.
 - Keep site-wide motion in `SiteMotion` and the global motion tokens; use lazy Framer Motion features for interactive layout transitions to limit the bundle.
 - Keep home page promotions in `src/lib/promotions.ts` (shape matches future admin-editable data) so the ticker can later read from the database.
+- Keep bilingual draft flyer content in `src/lib/promotions.ts` and render it with `PromotionFlyers`; separating text from image assets keeps future edits simple and avoids unconfirmed offers in generated artwork.
 - Render home specialty cards and appointment choices from `specialtyCatalog` so the home page stays aligned with the official bilingual list.
 - Keep the home reassurance and care-service overview in `HomeCareSections` so additive home content remains separate from the existing editorial sections.

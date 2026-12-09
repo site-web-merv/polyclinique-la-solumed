@@ -3,5 +3,5 @@
 - [x] Vérifier le parcours à 375, 768 et 1440 px.
 - [x] Compléter l’accueil sans remplacer les sections existantes : réassurance, accès aux spécialités, grille complète et services/prestations bilingues.
 - [x] Vérifier les ajouts sur téléphone et ordinateur, en français et en anglais.
-- [ ] Ajouter le carrousel CPN 1 / odontostomatologie / ophtalmologie — en attente des trois flyers authentiques.
+- [ ] Créer trois flyers provisoires CPN 1 / odontostomatologie / ophtalmologie et les ajouter au carrousel de l’accueil, en français et en anglais.
 - [ ] Ajouter les témoignages vidéo authentiques et les avis autorisés — en attente des fichiers et autorisations.
